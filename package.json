@@ -1,0 +1,17 @@
+{
+  "name": "mm-servicos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marlon Machado - Designer Gráfico: app de apresentação de serviços",
+  "scripts": {
+    "libs": "node scripts/copy-libs.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "firebase": "10.14.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

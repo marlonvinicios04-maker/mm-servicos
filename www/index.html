@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13205e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="firebase-config.js"></script>
+<title>Marlon Machado — Serviços</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800;1,900&family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante e sóbrio — um app de agência, sem exageros.
+   IDEA: as fitas azul e grafite do monograma MM, que abraçam a marca e conduzem cada tela.
+   PICTURE: faixa azul-marinho com arcos em fita ao redor da logo centralizada; celular ilustrado no lançamento.
+   COLOUR+TYPE: marinho dominante, azul royal de apoio, grafite como acento; Playfair 900 itálico (marca), Cormorant (assinatura), Figtree (texto).
+   LAYOUT: coluna de app centralizada, barra superior e abas inferiores fixas, seções em cartões com respiro. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5fa,#0b1020);--card:light-dark(#fff,#141b2e);--ink:light-dark(#141a2b,#eef1f8);--mut:light-dark(#5e6475,#a3aabb);
+--navy:#13205e;--royal:#1f5fc4;--sky:#3b82e8;--graph:#2b2d33;--gray:#6b6f78;
+--acc:light-dark(#1f5fc4,#7aa6f5);--line:light-dark(#e3e7f0,#232c45);--soft:light-dark(#eaf0fc,#18223d);
+--sh:0 1px 2px rgba(19,32,94,.06),0 8px 24px rgba(19,32,94,.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input,textarea{font:inherit}
+.brand{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:900;letter-spacing:-.01em}
+.app{max-width:600px;margin:0 auto;min-height:100vh;padding-bottom:100px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><img src="logo.webp" alt=""><i></i></div>
+<div class="app">
+
+<style>
+.bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;padding:max(10px,env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar img{width:36px;height:33px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+.bar .nm{line-height:1.1}.bar .nm b{display:block;font-size:17px;color:var(--acc)}.bar .nm b span{color:var(--gray)}
+:root[data-theme=dark] .bar .nm b span{color:#b9bdc6}
+.bar .nm small{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--mut);letter-spacing:.06em}
+.bar .wa{margin-left:auto;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#1fae5b;color:#fff}
+.bar .wa svg{width:22px;height:22px}
+</style>
+<header class="bar">
+<img src="mm.webp" alt="MM">
+<div class="nm"><b class="brand">Marlon <span>Machado</span></b><small>Designer Gráfico</small></div>
+<a class="wa" href="https://wa.me/5522992137453" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg></a>
+</header>
+
+<style>
+.view{display:none;animation:in .3s ease}
+.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pad{padding:24px 18px 4px}
+.sec{margin:30px 0 14px}
+.sec small{display:block;color:var(--acc);font-weight:700;font-size:14px;margin-bottom:2px}
+h2{font-size:clamp(24px,6.4vw,30px);line-height:1.12;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:18px;line-height:1.25;margin:0 0 4px}
+.lead{color:var(--mut);margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh)}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,var(--sky),var(--navy));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.ico svg{width:23px;height:23px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,var(--royal),var(--navy));color:#fff;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px rgba(31,95,196,.28)}
+.btn svg{width:20px;height:20px}
+.btn.wh{background:#fff;color:var(--navy);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn.ol{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none}
+.btn.wa{background:#1fae5b;box-shadow:0 8px 20px rgba(31,174,91,.28)}
+.btn.gh{background:transparent;color:var(--acc);border:1.5px solid var(--line);box-shadow:none}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #8fb2ff;outline-offset:2px}
+.small{font-size:13px;color:var(--mut)}
+.sample{font-size:13px;color:var(--mut);margin:8px 2px 0}
+</style>
+
+<!-- ===== INÍCIO ===== -->
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#24408f 0%,var(--navy) 62%,#0c1540 100%);color:#fff;padding:30px 20px 34px;text-align:center}
+.hero svg.rb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>*{position:relative}
+.logo{width:min(64%,250px);aspect-ratio:1;margin:0 auto;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 22px 50px rgba(0,0,0,.35)}
+.logo img{width:96%;border-radius:50%}
+.hero .yr{margin:22px 0 2px;font-size:15px;color:#c8d5ff;font-weight:600}
+.hero .yr b{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:900;font-size:40px;color:#fff;margin-right:6px;vertical-align:-4px}
+.hero .yr .n{font-family:Figtree,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:68px;line-height:1;margin-right:8px;vertical-align:-10px;letter-spacing:-.02em}
+.hero p.tx{margin:8px auto 22px;max-width:36ch;color:#dbe4ff}
+.cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cta .btn{min-height:50px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:-22px 18px 0;position:relative;z-index:1;padding:14px 6px}
+.stats div{text-align:center;padding:0 6px;font-size:13px;color:var(--mut);line-height:1.3}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:16px;color:var(--ink);margin-bottom:2px}
+.feat{display:flex;gap:14px;align-items:flex-start}
+.feat p{margin:0;color:var(--mut)}
+.launch{position:relative;overflow:hidden;border-radius:24px;padding:22px 20px;background:linear-gradient(150deg,var(--royal),var(--navy) 75%);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:12px;align-items:center;box-shadow:0 16px 36px rgba(19,32,94,.3)}
+.launch .pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.launch h3{font-size:22px;line-height:1.15;margin-bottom:8px}
+.launch p{margin:0;color:#dbe4ff;font-size:15px}
+.launch svg.ph{width:108px;height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+@media(max-width:380px){.launch{grid-template-columns:minmax(0,1fr)}.launch svg.ph{display:none}}
+.niches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nc{display:flex;align-items:center;gap:10px;padding:12px;font-weight:600;font-size:14.5px;line-height:1.25;border-radius:16px}
+.nc .ico{width:36px;height:36px;border-radius:12px}.nc .ico svg{width:20px;height:20px}
+.nc span{overflow-wrap:break-word}
+.nc:last-child{grid-column:1/-1;justify-content:center;background:var(--soft);border-color:transparent;box-shadow:none}
+.quote{margin:28px 0 0;text-align:center;padding:26px 18px;border-radius:24px;background:var(--soft)}
+.quote b{display:block;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:900;font-size:30px;line-height:1.1;color:var(--acc)}
+.quote span{display:block;margin-top:8px;color:var(--mut);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qk{display:flex;flex-direction:column;gap:14px;text-decoration:none;min-height:132px;justify-content:space-between}
+.qk b{font-size:16px;line-height:1.25}
+.qk i{font-style:normal;color:var(--acc);font-weight:700;font-size:14px}
+.steps{display:grid;gap:0}
+.step{display:flex;gap:14px;align-items:flex-start;padding:12px 0}
+.step+.step{border-top:1px solid var(--line)}
+.step em{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-weight:800;flex:none}
+.step b{display:block}.step span{color:var(--mut);font-size:15px}
+</style>
+<section class="view" id="v-inicio">
+<div class="hero">
+<svg class="rb" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#3b82e8" stop-opacity=".0"/><stop offset=".5" stop-color="#3b82e8" stop-opacity=".55"/><stop offset="1" stop-color="#3b82e8" stop-opacity=".1"/></linearGradient>
+<linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#b0b4bd" stop-opacity=".05"/><stop offset=".5" stop-color="#b0b4bd" stop-opacity=".35"/><stop offset="1" stop-color="#b0b4bd" stop-opacity=".05"/></linearGradient></defs>
+<path d="M60 170 C70 40 330 10 360 150" stroke="url(#gg)" stroke-width="14" fill="none" stroke-linecap="round"/>
+<path d="M30 160 C40 0 380 -10 390 170" stroke="url(#gb)" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M70 230 C90 360 320 380 350 240" stroke="url(#gb)" stroke-width="12" fill="none" stroke-linecap="round"/>
+</svg>
+<div class="logo"><img src="logo.webp" alt="Marlon Machado — Designer Gráfico"></div>
+<p class="yr"><b><span class="n">4</span>anos</b>no mercado</p>
+<p class="tx">Levando facilidades aos clientes com imagens visuais, anúncios, criação de páginas e sites, propagandas em áudio, criação de logos e muito mais.</p>
+<div class="cta"><a class="btn wh" href="#solicitar">Solicitar orçamento</a><a class="btn ol" href="#produtos">Ver serviços</a></div>
+</div>
+<div class="card stats">
+<div><b>4 anos</b>de mercado</div>
+<div><b>Apps</b>do simples ao avançado</div>
+<div><b>WhatsApp</b>atendimento direto</div>
+</div>
+
+<div class="pad">
+<div class="card feat">
+<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div>
+<div><h3>Seu negócio em evidência</h3><p>Com uma identidade profissional e bem estruturada, sua marca atrai a atenção do público e conquista mais clientes!</p></div>
+</div>
+
+<div class="sec"><small>Lançamento</small><h2>Todo o controle de gestão na palma da sua mão</h2></div>
+<div class="launch">
+<div><span class="pill">Novidade</span><h3>Seu próprio aplicativo</h3><p>Hoje lanço uma nova ideia que vai revolucionar o seu negócio. Que tal ter seu próprio app, do simples ao avançado?</p></div>
+<svg class="ph" viewBox="0 0 110 200" aria-hidden="true">
+<rect x="4" y="4" width="102" height="192" rx="18" fill="#0c1540" stroke="#9fb6ef" stroke-width="2"/>
+<rect x="11" y="14" width="88" height="172" rx="11" fill="#f4f6fb"/>
+<rect x="11" y="14" width="88" height="34" rx="11" fill="#1f5fc4"/><rect x="11" y="36" width="88" height="12" fill="#1f5fc4"/>
+<rect x="20" y="24" width="38" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="20" y="34" width="24" height="4" rx="2" fill="#fff" opacity=".6"/>
+<rect x="19" y="56" width="72" height="44" rx="8" fill="#fff"/>
+<rect x="27" y="84" width="8" height="10" rx="2" fill="#3b82e8"/><rect x="39" y="76" width="8" height="18" rx="2" fill="#3b82e8"/><rect x="51" y="70" width="8" height="24" rx="2" fill="#13205e"/><rect x="63" y="79" width="8" height="15" rx="2" fill="#3b82e8"/><rect x="75" y="64" width="8" height="30" rx="2" fill="#13205e"/>
+<rect x="19" y="108" width="34" height="30" rx="8" fill="#fff"/><rect x="57" y="108" width="34" height="30" rx="8" fill="#fff"/>
+<circle cx="29" cy="119" r="5" fill="#1fae5b"/><rect x="25" y="128" width="22" height="4" rx="2" fill="#6b6f78" opacity=".5"/>
+<circle cx="67" cy="119" r="5" fill="#1f5fc4"/><rect x="63" y="128" width="22" height="4" rx="2" fill="#6b6f78" opacity=".5"/>
+<rect x="19" y="146" width="72" height="12" rx="6" fill="#fff"/><rect x="19" y="164" width="72" height="12" rx="6" fill="#1f5fc4"/>
+</svg>
+</div>
+
+<div class="sec"><small>Segmentos</small><h2>Atendo a diversos nichos</h2></div>
+<div class="niches" id="niches"></div>
+
+<div class="quote"><b>Sistemas em geral!</b><span>Pego a sua ideia e transformo em realidade.</span></div>
+
+<div class="sec"><small>Serviços</small><h2>Confira um pouco do nosso conteúdo</h2></div>
+<div class="grid2" id="quick"></div>
+
+<div class="sec"><small>Atendimento</small><h2>Como funciona</h2></div>
+<div class="card steps">
+<div class="step"><em>1</em><div><b>Você escolhe o serviço</b><span>Veja as opções na aba Produtos.</span></div></div>
+<div class="step"><em>2</em><div><b>Envia sua ideia</b><span>Pelo formulário, direto no WhatsApp.</span></div></div>
+<div class="step"><em>3</em><div><b>Recebe a proposta</b><span>E acompanha cada etapa da criação.</span></div></div>
+</div>
+<div style="margin:18px 0 8px"><a class="btn" href="#solicitar">Solicitar orçamento</a></div>
+</div>
+</section>
+
+<!-- ===== PRODUTOS ===== -->
+<style>
+.head{padding:26px 18px 6px}
+.prod{margin-bottom:16px;padding:0;overflow:hidden}
+.cov{position:relative;aspect-ratio:2/1;background:#13205e;overflow:hidden}
+.cov>svg,.cov>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cov .tools{position:absolute;right:10px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cov .tools[hidden]{display:none}
+.cov .tb{position:relative;min-height:40px;padding:0 14px;border-radius:12px;border:0;background:rgba(255,255,255,.94);color:#13205e;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.cov .tb input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.cov .tb.busy{opacity:.7;pointer-events:none}
+.prod .body{padding:16px 18px 18px}
+.prod .top{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.prod .msg{font-size:13px;color:#d23b3b;margin:0 0 8px;min-height:0}
+.prod p{margin:0 0 12px;color:var(--mut)}
+.prod ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px}
+.prod li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.prod li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--acc)}
+.prod .btn{min-height:48px;font-size:16px}
+</style>
+<section class="view" id="v-produtos">
+<div class="pg"><svg class="rb" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 170 C100 230 300 220 420 120" stroke="#3b82e8" stroke-opacity=".35" stroke-width="12" fill="none"/><path d="M260 -20 C360 0 410 60 420 130" stroke="#b0b4bd" stroke-opacity=".25" stroke-width="8" fill="none"/></svg><span class="lb">Produtos e serviços</span><h2>Soluções para o seu negócio</h2><p>Escolha um serviço e solicite um orçamento sem compromisso.</p></div>
+<div class="pad up"><div class="card jump" id="jump"></div><div id="plist"></div>
+<div class="card more-cta"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><div><h3>Não encontrou o que precisa?</h3><p>Pego a sua ideia e transformo em realidade, com uma solução sob medida.</p></div><a class="btn" href="#solicitar">Solicitar orçamento</a></div></div>
+</section>
+
+<!-- ===== NOVIDADES ===== -->
+<style>
+.ad{padding:0;overflow:hidden;margin-bottom:16px}
+.ad img{display:block;width:100%;height:auto;background:var(--soft)}
+.ad .in{padding:14px 18px 16px}.ad .in:empty{display:none}
+.ad .sm{width:auto;margin:0 18px 16px;min-height:48px;font-size:16px}
+.ad .in:empty+.sm{margin-top:16px}
+.ad .dt{font-size:13px;color:var(--mut)}
+.ad .del{margin:0 18px 16px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #d23b3b;background:none;color:#d23b3b;font-weight:700;cursor:pointer}
+.ad .del.sure{background:#d23b3b;color:#fff}
+.adm[hidden]{display:none}
+.adm{margin-bottom:20px;border:1.5px dashed var(--acc);background:var(--soft);box-shadow:none}
+.adm h3{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;min-height:160px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);cursor:pointer;color:var(--mut);font-weight:600;overflow:hidden;position:relative}
+.drop svg{width:32px;height:32px;color:var(--acc)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.empty{text-align:center;padding:34px 20px;color:var(--mut)}
+.empty .ico{margin:0 auto 12px}.empty b{color:var(--ink);display:block}
+</style>
+<section class="view" id="v-novidades">
+<div class="pg"><svg class="rb" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 170 C100 230 300 220 420 120" stroke="#3b82e8" stroke-opacity=".35" stroke-width="12" fill="none"/><path d="M260 -20 C360 0 410 60 420 130" stroke="#b0b4bd" stroke-opacity=".25" stroke-width="8" fill="none"/></svg><span class="lb">Novidades</span><h2>Anúncios e promoções</h2><p>Lançamentos, ofertas e projetos recentes.</p></div>
+<div class="pad up">
+<form class="card f adm" id="adm" hidden>
+<h3>Área do gestor <span class="small">só você vê esta área</span></h3>
+<label class="drop" id="drop"><span id="dropTxt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg><br>Toque para escolher uma imagem</span><input type="file" id="file" accept="image/*"><img id="prev" alt="" hidden></label>
+<label for="adT">Título (opcional)<input id="adT" maxlength="80" placeholder="Ex.: Promoção de dezembro"></label>
+<label for="adD">Descrição (opcional)<textarea id="adD" maxlength="400" style="min-height:90px" placeholder="Detalhes do anúncio"></textarea></label>
+<p class="err" id="adErr" aria-live="polite"></p>
+<button class="btn" id="pub" type="submit">Publicar anúncio</button>
+</form>
+<div id="nlist"><p class="empty small">Carregando novidades…</p></div>
+</div>
+</section>
+
+<!-- ===== CONTATOS ===== -->
+<style>
+.prof{text-align:center;padding:26px 18px}
+.prof img{width:110px;height:110px;object-fit:contain;border-radius:50%;background:#fff;padding:12px;box-shadow:var(--sh);border:1px solid var(--line)}
+.prof h2{margin-top:12px}.prof p{margin:2px 0 0;font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--mut);letter-spacing:.06em}
+.list{padding:0;overflow:hidden}
+.ct{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none}
+.ct+.ct{border-top:1px solid var(--line)}
+.ct b{display:block;font-size:17px;white-space:nowrap}
+.ct span{color:var(--mut);font-size:14px}
+.ct .go{margin-left:auto;color:var(--mut);font-size:24px}
+.ask{margin-top:18px;text-align:center;padding:26px 20px;background:linear-gradient(150deg,var(--royal),var(--navy) 75%);color:#fff;border:0;box-shadow:0 16px 36px rgba(19,32,94,.3)}
+.ask h3{font-size:22px}.ask p{margin:4px 0 18px;color:#dbe4ff}
+</style>
+<section class="view" id="v-contatos">
+<div class="pg ctr"><svg class="rb" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 170 C100 230 300 220 420 120" stroke="#3b82e8" stroke-opacity=".35" stroke-width="12" fill="none"/><path d="M260 -20 C360 0 410 60 420 130" stroke="#b0b4bd" stroke-opacity=".25" stroke-width="8" fill="none"/></svg><div class="pfl"><img src="logo.webp" alt="Marlon Machado — Designer Gráfico"></div><span class="lb">Contatos</span><h2>Vamos conversar?</h2><p>Atendimento direto pelo WhatsApp e Instagram.</p></div>
+<div class="pad up">
+<div class="card list">
+<a class="ct" href="https://wa.me/5522992137453" target="_blank" rel="noopener">
+<div class="ico" style="background:#1fae5b;color:#fff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg></div>
+<div><b>(22) 99213-7453</b><span>WhatsApp</span></div><span class="act">Conversar</span></a>
+<a class="ct" href="https://instagram.com/marlonviniciosm" target="_blank" rel="noopener">
+<div class="ico" style="background:linear-gradient(135deg,#f9a03f,#e1306c 50%,#7b3fe4);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></div>
+<div><b>@marlonviniciosm</b><span>Instagram</span></div><span class="act">Seguir</span></a>
+</div>
+<div class="card ask">
+<h3>Solicitar informações</h3>
+<p>Conte o que você precisa e receba o retorno pelo WhatsApp.</p>
+<a class="btn wh" href="#solicitar">Solicitar informações</a>
+</div>
+</div>
+</section>
+
+<!-- ===== SOLICITAR ===== -->
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--acc);font-weight:700;text-decoration:none}
+.f{display:grid;gap:16px}
+.f label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.f input,.f textarea{width:100%;font-size:16px;padding:14px 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .2s}
+.f input:focus,.f textarea:focus{border-color:var(--acc);outline:none}
+.f textarea{min-height:140px;resize:vertical}
+.err{color:#d23b3b;font-size:14px;font-weight:600;min-height:20px;margin:0}
+.req{color:#d23b3b}
+</style>
+<section class="view" id="v-solicitar">
+<div class="pg"><svg class="rb" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 170 C100 230 300 220 420 120" stroke="#3b82e8" stroke-opacity=".35" stroke-width="12" fill="none"/><path d="M260 -20 C360 0 410 60 420 130" stroke="#b0b4bd" stroke-opacity=".25" stroke-width="8" fill="none"/></svg><a class="back lt" href="#contatos">‹ Voltar</a><span class="lb">Orçamento</span><h2>Solicitar informações</h2><p>Preencha os campos abaixo. A mensagem abre pronta no WhatsApp.</p></div>
+<div class="pad up">
+<form class="f card" id="form" novalidate>
+<label for="nome">Nome <span class="req">*</span><input id="nome" autocomplete="name" placeholder="Seu nome completo"></label>
+<label for="tel">Número de contato <span class="req">*</span><input id="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(22) 90000-0000"></label>
+<label for="msg">Mensagem <span class="req">*</span><textarea id="msg" placeholder="Conte o que você precisa…"></textarea></label>
+<p class="err" id="err" aria-live="polite"></p>
+<a class="btn wa" id="send" href="https://wa.me/5522992137453" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3Z"/></svg>Enviar via WhatsApp</a>
+<button type="button" class="btn gh" id="clear">Limpar campos</button>
+</form>
+<p class="small" style="margin-top:12px;text-align:center">Envio para (22) 99213-7453. Se o WhatsApp não abrir, chame direto nesse número.</p>
+</div>
+</section>
+
+<style>
+.foot{text-align:center;padding:28px 18px 10px;color:var(--mut);font-size:13px}
+.foot b{font-family:'Playfair Display',Georgia,serif;font-style:italic;color:var(--acc)}
+</style>
+<!-- ===== GESTOR ===== -->
+<section class="view" id="v-gestor">
+<div class="pg"><svg class="rb" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-20 170 C100 230 300 220 420 120" stroke="#3b82e8" stroke-opacity=".35" stroke-width="12" fill="none"/></svg><a class="back lt" href="#contatos">‹ Voltar</a><span class="lb">Área restrita</span><h2>Acesso do gestor</h2><p>Entre para publicar anúncios e trocar as imagens dos serviços.</p></div>
+<div class="pad up"><div class="card f" id="gbox"><p class="small">Carregando…</p></div></div>
+</section>
+
+<footer class="foot"><b>Marlon Machado</b> · Designer Gráfico<br>WhatsApp (22) 99213-7453 · @marlonviniciosm<br><a href="#gestor" style="color:var(--mut);display:inline-block;margin-top:8px;min-height:32px">Acesso do gestor</a></footer>
+
+<!-- ===== ABAS ===== -->
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 8px max(8px,env(safe-area-inset-bottom))}
+.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:600px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;justify-content:center;text-decoration:none;color:var(--mut);font-size:13px;font-weight:600}
+.tab span{display:grid;place-items:center;width:56px;height:30px;border-radius:999px;transition:background .2s}
+.tab svg{width:22px;height:22px}
+.tab.on{color:var(--acc)}
+.tab.on span{background:var(--soft)}
+</style>
+<nav class="tabs" aria-label="Menu">
+<div class="wrap">
+<a class="tab" href="#inicio" data-t="inicio"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Início</a>
+<a class="tab" href="#produtos" data-t="produtos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>Produtos</a>
+<a class="tab" href="#novidades" data-t="novidades"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>Novidades</a>
+<a class="tab" href="#contatos" data-t="contatos"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Contatos</a>
+</div>
+</nav>
+</div>
+<style>
+/* Acabamento profissional: tipografia única, ícones suaves, sombras leves */
+#splash{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .45s ease,visibility .45s}
+#splash img{width:min(56vw,230px);animation:pop .7s ease both}
+#splash i{width:120px;height:3px;border-radius:3px;background:#e3e7f0;overflow:hidden;position:relative}
+#splash i::after{content:"";position:absolute;inset:0;width:40%;background:#1f5fc4;border-radius:3px;animation:load 1s ease-in-out infinite}
+#splash.out{opacity:0;visibility:hidden}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.card{border-radius:16px;box-shadow:0 1px 2px rgba(19,32,94,.05),0 4px 14px rgba(19,32,94,.05)}
+.ico{background:var(--soft);color:var(--acc);box-shadow:none;border-radius:12px}
+.btn{border-radius:12px;background:var(--royal);box-shadow:0 2px 6px rgba(31,95,196,.25);font-weight:700;letter-spacing:.005em}
+.btn.wh{background:#fff;color:var(--navy);box-shadow:none}
+.btn.ol{background:transparent}
+.btn.wa{background:#1fae5b;box-shadow:0 2px 6px rgba(31,174,91,.25)}
+.btn.gh{background:transparent;box-shadow:none}
+.hero{padding:34px 20px 40px;background:linear-gradient(180deg,#1b2f7a 0%,var(--navy) 55%,#0d1745 100%)}
+.hero svg.rb{opacity:.7}
+.logo{width:min(54%,210px);box-shadow:0 0 0 6px rgba(255,255,255,.07),0 18px 40px rgba(0,0,0,.3)}
+.hero .yr{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 0 4px;font-size:15px;color:#c8d5ff;font-weight:600}
+.hero .yr b{font-family:Figtree,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:26px;color:#fff;margin:0;vertical-align:baseline;display:flex;align-items:center;gap:8px;line-height:1}
+.hero .yr .n{font-size:60px;margin:0;vertical-align:0;letter-spacing:-.03em}
+.hero .yr b::after{content:"";width:1px;height:38px;background:rgba(255,255,255,.3);margin-left:6px}
+.hero p.tx{font-size:16px;line-height:1.6;color:#d3ddfa}
+.stats{border-radius:16px}
+.stats b{font-size:17px;color:var(--acc)}
+.sec small,.head small{font-size:13px!important;letter-spacing:.02em}
+h2{font-weight:800}
+.launch{border-radius:18px;background:linear-gradient(150deg,#1f4fae,var(--navy) 80%);box-shadow:0 10px 26px rgba(19,32,94,.22)}
+.launch .pill{background:#fff;color:var(--navy);border:0}
+.nc{border-radius:14px;gap:9px;padding:12px 10px;font-size:clamp(13px,3.7vw,15px)}
+.nc span{overflow-wrap:normal;word-break:normal}
+.nc .ico{width:32px;height:32px;border-radius:10px}.nc .ico svg{width:18px;height:18px}
+.nc:last-child{background:var(--card);border:1px dashed var(--line)}
+.quote{background:transparent;border:1px solid var(--line);border-radius:16px}
+.quote b{font-family:Figtree,system-ui,sans-serif;font-style:normal;font-weight:800;font-size:26px;letter-spacing:-.01em}
+.qk{min-height:124px;justify-content:flex-start;background:var(--royal);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(31,95,196,.25)}
+.qk:nth-child(2),.qk:nth-child(3){background:var(--navy)}
+.qk .ico{background:rgba(255,255,255,.16);color:#fff}
+.qk i{color:#cfe0ff}
+.step em{background:var(--royal);color:#fff;font-size:15px}
+.ask{border-radius:18px;background:linear-gradient(150deg,#1f4fae,var(--navy) 80%);box-shadow:0 10px 26px rgba(19,32,94,.22)}
+.prof h2.brand{font-size:28px}
+.tab span{border-radius:10px}
+.pg{position:relative;overflow:hidden;background:linear-gradient(180deg,#1b2f7a 0%,var(--navy) 60%,#0d1745 100%);color:#fff;padding:26px 20px 54px}
+.pg>*{position:relative}.pg svg.rb{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
+.pg .lb{display:block;font-size:13px;font-weight:700;color:#9fc0ff;margin-bottom:4px}
+.pg h2{color:#fff}.pg p{margin:8px 0 0;color:#d3ddfa;max-width:40ch}
+.pg.ctr{text-align:center}.pg.ctr p{margin-inline:auto}
+.pfl{width:132px;height:132px;margin:2px auto 16px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,255,255,.07),0 14px 30px rgba(0,0,0,.3)}
+.pfl img{width:94%;border-radius:50%}
+.pad.up{margin-top:-34px;position:relative;padding-top:0}
+.back.lt{color:#cfe0ff;margin:-8px 0 6px}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:10px;margin-bottom:16px;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.jump .ico{width:30px;height:30px;border-radius:9px}.jump .ico svg{width:17px;height:17px}
+.prod{scroll-margin-top:80px}
+.prod .body h3{font-size:19px}
+.more-cta{display:grid;gap:12px;justify-items:start;margin:4px 0 8px}
+.more-cta p{margin:0;color:var(--mut)}
+.ct .act{margin-left:auto;flex:none;font-size:14px;font-weight:700;color:var(--acc);background:var(--soft);padding:8px 14px;border-radius:999px}
+.list{margin-bottom:4px}
+.ad{border-radius:16px}
+.empty{padding:40px 20px}
+.f label{display:block}.f label>input,.f label>textarea{display:block;margin-top:6px}
+.f label.drop{display:grid}
+.prod .btn.gh{background:var(--royal);color:#fff;border:0;box-shadow:0 2px 6px rgba(31,95,196,.25)}
+@media (prefers-reduced-motion:reduce){#splash{display:none}}
+</style>
+
+<script>
+{
+const WA='5522992137453';
+const I={
+design:'<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-1-.8-1.2-.8-2.2 0-.8.7-1.3 1.5-1.3H16a5 5 0 0 0 5-5C21 6.5 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/>',
+app:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',
+sheet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+site:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 8h20M8 22h8"/>',
+book:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a2 2 0 0 0-2 2"/><path d="M20 4v14h-6"/>',
+food:'<path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c0-1 1-1 1-2M12 7c0-1 1-1 1-2M16 7c0-1 1-1 1-2"/>',
+shirt:'<path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3a4 4 0 0 1-8 0Z"/>',
+cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6"/>',
+calc:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/>',
+scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
+burger:'<path d="M4 10a8 6 0 0 1 16 0Z"/><path d="M3 14h18M5 18h14a1 1 0 0 1-1 2H6a1 1 0 0 1-1-2Z"/>',
+plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const P=[
+{k:'design',i:'design',t:'Design gráfico e marketing',d:'Identidade visual que faz sua marca ser lembrada.',l:['Logotipo e identidade visual','Artes para Instagram e anúncios','Cartões, banners e cardápios']},
+{k:'app',i:'app',t:'Sistemas e aplicativos',d:'Apps sob medida para organizar e agilizar o seu negócio.',l:['Controle de vendas, estoque e caixa','Uso no celular e no computador','Do simples ao avançado']},
+{k:'sheet',i:'sheet',t:'Planilhas estruturadas',d:'Planilhas prontas com fórmulas e visual organizado.',l:['Controle financeiro','Orçamentos e cadastros','Relatórios automáticos']},
+{k:'chart',i:'chart',t:'Painéis e análises',d:'Seus números em gráficos claros para decidir melhor.',l:['Indicadores de vendas','Resumo mensal','Acompanhamento de metas']},
+{k:'site',i:'site',t:'Sites de vendas',d:'Página profissional para divulgar e vender seus produtos.',l:['Página de vendas','Catálogo online','Botão direto para o WhatsApp']}];
+
+// Início
+document.getElementById('quick').innerHTML=P.slice(0,4).map(p=>`<a class="card qk" href="#produtos"><div class="ico">${svg(p.i)}</div><div><b>${p.t}</b><br><i>Saiba mais ›</i></div></a>`).join('');
+const NI=[['shirt','Lojas de roupas'],['cart','Supermercados'],['calc','Escritórios de contabilidade'],['food','Restaurantes'],['scissors','Salões de beleza'],['burger','Lanchonetes'],['plus','E muito mais']];
+document.getElementById('niches').innerHTML=NI.map(([k,t])=>`<div class="card nc"><div class="ico">${svg(k)}</div><span>${t}</span></div>`).join('');
+
+// Produtos — ilustrações de capa
+const BG=k=>`<defs><linearGradient id="bg-${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4aa0"/><stop offset=".55" stop-color="#13205e"/><stop offset="1" stop-color="#0b1440"/></linearGradient><filter id="sh-${k}" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".35"/></filter></defs><rect width="600" height="300" fill="url(#bg-${k})"/><path d="M-30 250 C120 350 430 330 630 190" stroke="#3b82e8" stroke-opacity=".38" stroke-width="20" fill="none"/><path d="M390 -30 C530 0 610 90 620 190" stroke="#b0b4bd" stroke-opacity=".22" stroke-width="12" fill="none"/>`;
+const ART={
+design:`<g filter="url(#sh-design)"><rect x="150" y="48" width="250" height="196" rx="16" fill="#fff"/></g><circle cx="215" cy="112" r="34" fill="#1f5fc4"/><path d="M196 124l10-26 9 20 9-20 10 26" stroke="#fff" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="262" y="90" width="112" height="12" rx="6" fill="#13205e"/><rect x="262" y="112" width="80" height="9" rx="4.5" fill="#6b6f78" opacity=".55"/><rect x="172" y="164" width="206" height="58" rx="10" fill="#eaf0fc"/><circle cx="200" cy="193" r="13" fill="#3b82e8"/><rect x="222" y="184" width="130" height="8" rx="4" fill="#6b6f78" opacity=".45"/><rect x="222" y="198" width="90" height="8" rx="4" fill="#6b6f78" opacity=".3"/><g stroke="#fff" stroke-width="4"><circle cx="452" cy="80" r="17" fill="#3b82e8"/><circle cx="452" cy="124" r="17" fill="#1f5fc4"/><circle cx="452" cy="168" r="17" fill="#6b6f78"/><circle cx="452" cy="212" r="17" fill="#2b2d33"/></g><g transform="translate(108 190) rotate(-35)" filter="url(#sh-design)"><rect x="-8" y="-70" width="16" height="70" rx="5" fill="#e9ecf2"/><path d="M-8 0h16l-8 26z" fill="#b0b4bd"/><path d="M-3 16h6l-3 10z" fill="#13205e"/></g>`,
+app:`<g filter="url(#sh-app)"><rect x="235" y="26" width="130" height="250" rx="22" fill="#0b1440" stroke="#9fb6ef" stroke-width="3"/></g><rect x="244" y="38" width="112" height="228" rx="14" fill="#f4f6fb"/><rect x="244" y="38" width="112" height="52" rx="14" fill="#1f5fc4"/><rect x="244" y="70" width="112" height="20" fill="#1f5fc4"/><rect x="256" y="52" width="54" height="8" rx="4" fill="#fff"/><rect x="256" y="66" width="34" height="6" rx="3" fill="#fff" opacity=".6"/><rect x="254" y="100" width="92" height="56" rx="10" fill="#fff"/><g fill="#3b82e8"><rect x="264" y="134" width="10" height="14" rx="2"/><rect x="280" y="124" width="10" height="24" rx="2"/><rect x="312" y="128" width="10" height="20" rx="2"/></g><g fill="#13205e"><rect x="296" y="116" width="10" height="32" rx="2"/><rect x="328" y="110" width="10" height="38" rx="2"/></g><rect x="254" y="164" width="44" height="38" rx="9" fill="#fff"/><rect x="302" y="164" width="44" height="38" rx="9" fill="#fff"/><circle cx="268" cy="178" r="6" fill="#1fae5b"/><circle cx="316" cy="178" r="6" fill="#1f5fc4"/><rect x="262" y="189" width="28" height="5" rx="2.5" fill="#6b6f78" opacity=".5"/><rect x="310" y="189" width="28" height="5" rx="2.5" fill="#6b6f78" opacity=".5"/><rect x="254" y="212" width="92" height="14" rx="7" fill="#fff"/><rect x="254" y="234" width="92" height="18" rx="9" fill="#1f5fc4"/><g filter="url(#sh-app)"><rect x="380" y="70" width="150" height="52" rx="14" fill="#fff"/></g><circle cx="404" cy="96" r="13" fill="#1fae5b"/><path d="m398 96 4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="424" y="86" width="88" height="8" rx="4" fill="#13205e"/><rect x="424" y="100" width="60" height="6" rx="3" fill="#6b6f78" opacity=".5"/><g filter="url(#sh-app)"><rect x="70" y="160" width="150" height="52" rx="14" fill="#fff"/></g><circle cx="94" cy="186" r="13" fill="#3b82e8"/><rect x="114" y="176" width="86" height="8" rx="4" fill="#13205e"/><rect x="114" y="190" width="56" height="6" rx="3" fill="#6b6f78" opacity=".5"/>`,
+sheet:`<g filter="url(#sh-sheet)"><rect x="110" y="40" width="380" height="220" rx="16" fill="#fff"/></g><rect x="126" y="56" width="348" height="24" rx="6" fill="#eaf0fc"/><text x="138" y="73" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="15" fill="#1f5fc4">fx</text><rect x="164" y="64" width="140" height="8" rx="4" fill="#6b6f78" opacity=".45"/><rect x="126" y="92" width="348" height="26" rx="4" fill="#1f5fc4"/><g fill="#fff" opacity=".85"><rect x="140" y="101" width="50" height="8" rx="4"/><rect x="232" y="101" width="50" height="8" rx="4"/><rect x="324" y="101" width="50" height="8" rx="4"/><rect x="410" y="101" width="44" height="8" rx="4"/></g><g stroke="#e3e7f0" stroke-width="2"><path d="M126 148h348M126 176h348M126 204h348M126 232h348M218 118v126M310 118v126M398 118v126"/></g><g fill="#6b6f78" opacity=".4"><rect x="140" y="129" width="60" height="7" rx="3.5"/><rect x="140" y="157" width="48" height="7" rx="3.5"/><rect x="140" y="185" width="64" height="7" rx="3.5"/><rect x="140" y="213" width="40" height="7" rx="3.5"/><rect x="232" y="129" width="44" height="7" rx="3.5"/><rect x="232" y="157" width="56" height="7" rx="3.5"/><rect x="232" y="185" width="36" height="7" rx="3.5"/><rect x="324" y="129" width="50" height="7" rx="3.5"/><rect x="324" y="157" width="40" height="7" rx="3.5"/><rect x="324" y="213" width="52" height="7" rx="3.5"/></g><rect x="310" y="176" width="88" height="28" fill="#eaf0fc" stroke="#1f5fc4" stroke-width="3"/><rect x="398" y="232" width="76" height="22" rx="4" fill="#1fae5b"/><rect x="410" y="240" width="50" height="7" rx="3.5" fill="#fff"/>`,
+chart:`<g filter="url(#sh-chart)"><rect x="90" y="34" width="420" height="232" rx="18" fill="#f4f6fb"/></g><g fill="#fff"><rect x="106" y="50" width="122" height="54" rx="12"/><rect x="240" y="50" width="122" height="54" rx="12"/><rect x="374" y="50" width="120" height="54" rx="12"/><rect x="106" y="116" width="248" height="134" rx="12"/><rect x="366" y="116" width="128" height="134" rx="12"/></g><rect x="118" y="62" width="50" height="7" rx="3.5" fill="#6b6f78" opacity=".45"/><rect x="118" y="78" width="74" height="14" rx="5" fill="#13205e"/><rect x="252" y="62" width="50" height="7" rx="3.5" fill="#6b6f78" opacity=".45"/><rect x="252" y="78" width="64" height="14" rx="5" fill="#1f5fc4"/><rect x="386" y="62" width="50" height="7" rx="3.5" fill="#6b6f78" opacity=".45"/><rect x="386" y="78" width="58" height="14" rx="5" fill="#1fae5b"/><g fill="#3b82e8"><rect x="126" y="196" width="22" height="40" rx="4"/><rect x="164" y="176" width="22" height="60" rx="4"/><rect x="240" y="168" width="22" height="68" rx="4"/><rect x="278" y="186" width="22" height="50" rx="4"/></g><g fill="#13205e"><rect x="202" y="150" width="22" height="86" rx="4"/><rect x="316" y="136" width="22" height="100" rx="4"/></g><path d="M126 170 L175 150 L213 132 L251 140 L289 124 L327 112" stroke="#1fae5b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="430" cy="183" r="42" fill="none" stroke="#e3e7f0" stroke-width="16"/><circle cx="430" cy="183" r="42" fill="none" stroke="#1f5fc4" stroke-width="16" stroke-dasharray="160 264" transform="rotate(-90 430 183)"/><circle cx="430" cy="183" r="42" fill="none" stroke="#6b6f78" stroke-width="16" stroke-dasharray="60 264" stroke-dashoffset="-160" transform="rotate(-90 430 183)"/>`,
+site:`<g filter="url(#sh-site)"><rect x="80" y="30" width="440" height="244" rx="16" fill="#fff"/></g><rect x="80" y="30" width="440" height="34" rx="16" fill="#e9ecf2"/><rect x="80" y="50" width="440" height="14" fill="#e9ecf2"/><circle cx="102" cy="47" r="6" fill="#e8574d"/><circle cx="122" cy="47" r="6" fill="#f2b23a"/><circle cx="142" cy="47" r="6" fill="#1fae5b"/><rect x="170" y="40" width="250" height="14" rx="7" fill="#fff"/><rect x="96" y="76" width="408" height="70" rx="12" fill="#1f5fc4"/><rect x="114" y="94" width="150" height="12" rx="6" fill="#fff"/><rect x="114" y="114" width="100" height="8" rx="4" fill="#fff" opacity=".65"/><rect x="400" y="100" width="84" height="24" rx="12" fill="#fff"/><g fill="#f4f6fb"><rect x="96" y="158" width="128" height="100" rx="12"/><rect x="236" y="158" width="128" height="100" rx="12"/><rect x="376" y="158" width="128" height="100" rx="12"/></g><g fill="#3b82e8" opacity=".35"><rect x="106" y="168" width="108" height="46" rx="8"/><rect x="246" y="168" width="108" height="46" rx="8"/><rect x="386" y="168" width="108" height="46" rx="8"/></g><g fill="#13205e"><rect x="106" y="222" width="60" height="8" rx="4"/><rect x="246" y="222" width="60" height="8" rx="4"/><rect x="386" y="222" width="60" height="8" rx="4"/></g><g fill="#1fae5b"><rect x="106" y="238" width="40" height="10" rx="5"/><rect x="246" y="238" width="40" height="10" rx="5"/><rect x="386" y="238" width="40" height="10" rx="5"/></g><g filter="url(#sh-site)"><circle cx="520" cy="250" r="30" fill="#1fae5b"/></g><path d="M505 240h5l4 16h14l3-11h-19" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="516" cy="262" r="2.5" fill="#fff"/><circle cx="526" cy="262" r="2.5" fill="#fff"/>`};
+const art=k=>`<svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${BG(k)}${ART[k]||''}</svg>`;
+const CAP={};let capCol=null,canEdit=false;
+const pl=document.getElementById('plist');
+pl.innerHTML=P.map(p=>`<div class="card prod" data-k="${p.k}"><div class="cov" id="cov-${p.k}">${art(p.k)}<div class="tools" hidden><label class="tb">Trocar imagem<input type="file" accept="image/*" data-k="${p.k}"></label><button type="button" class="tb rst" data-k="${p.k}" hidden>Usar ilustração</button></div></div><div class="body"><div class="top"><div class="ico">${svg(p.i)}</div><h3>${p.t}</h3></div><p>${p.d}</p><ul>${p.l.map(x=>`<li>${svg('check')}<span>${x}</span></li>`).join('')}</ul><p class="msg" id="msg-${p.k}"></p><button class="btn gh more" data-s="${esc(p.t)}">Solicitar orçamento</button></div></div>`).join('');
+document.getElementById('jump').innerHTML=P.map(p=>`<button type="button" data-j="${p.k}"><span class="ico">${svg(p.i)}</span>${p.t}</button>`).join('');
+document.getElementById('jump').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const el=document.querySelector(`.prod[data-k="${b.dataset.j}"]`);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+function paintCov(k){const c=document.getElementById('cov-'+k);if(!c)return;const old=c.querySelector(':scope>svg,:scope>img');const d=CAP[k];const u=d&&String(d.url||'');
+let el;if(u&&(u.startsWith('/_blob/')||u.startsWith('https://')||u.startsWith('data:image/'))){el=document.createElement('img');el.src=u;el.alt='';el.loading='lazy'}else{const t=document.createElement('template');t.innerHTML=art(k);el=t.content.firstChild}
+old.replaceWith(el);const rs=c.querySelector('.rst');if(rs)rs.hidden=!u}
+pl.addEventListener('click',async e=>{const b=e.target.closest('.more');
+if(b){msg.value=`Olá! Gostaria de um orçamento para: ${b.dataset.s}.`;save();location.hash='solicitar';return}
+const r=e.target.closest('.rst');if(r&&canEdit){const k=r.dataset.k,m=document.getElementById('msg-'+k);r.classList.add('busy');
+try{const old=CAP[k];await capCol.doc(k).delete();if(old&&old.img){try{await assets.delete(old.img)}catch(x){}}m.textContent=''}catch(x){m.textContent='Não foi possível restaurar. Tente de novo.'}r.classList.remove('busy')}});
+pl.addEventListener('change',async e=>{const inp=e.target.closest('input[type=file][data-k]');if(!inp||!canEdit)return;const k=inp.dataset.k,f=inp.files[0],lb=inp.parentElement,m=document.getElementById('msg-'+k);if(!f)return;
+lb.classList.add('busy');m.textContent='';
+try{const bl=await shrink(f);const up=await assets.upload(bl);const old=CAP[k];
+await capCol.doc(k).set({img:up.id,url:up.url||('/_blob/'+up.id),ts:Date.now()});
+if(old&&old.img){try{await assets.delete(old.img)}catch(x){}}}
+catch(x){m.textContent='Não foi possível trocar a imagem. Tente outra (JPG ou PNG).'}
+lb.classList.remove('busy');inp.value=''});
+
+// Navegação
+const V=['inicio','produtos','novidades','contatos','solicitar','gestor'];
+function route(){const h=location.hash.slice(1);const v=V.includes(h)?h:'inicio';
+document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+const t=(v==='solicitar'||v==='gestor')?'contatos':v;
+document.querySelectorAll('.tab').forEach(a=>{a.classList.toggle('on',a.dataset.t===t);a.toggleAttribute('aria-current',a.dataset.t===t)});
+window.scrollTo(0,0)}
+
+// Formulário -> WhatsApp
+const nome=document.getElementById('nome'),tel=document.getElementById('tel'),msg=document.getElementById('msg'),err=document.getElementById('err'),send=document.getElementById('send');
+function mask(v){const d=v.replace(/\D/g,'').slice(0,11);
+if(d.length<=2)return d?`(${d}`:'';if(d.length<=6)return`(${d.slice(0,2)}) ${d.slice(2)}`;
+if(d.length<=10)return`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;return`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`}
+function text(){return`*Solicitação de informações*\n\n*Nome:* ${nome.value.trim()}\n*Contato:* ${tel.value.trim()}\n\n*Mensagem:*\n${msg.value.trim()}`}
+function update(){send.href=`https://wa.me/${WA}?text=${encodeURIComponent(text())}`}
+function save(){try{localStorage.setItem('mm-form',JSON.stringify({n:nome.value,t:tel.value,m:msg.value}))}catch(e){}update()}
+try{const s=JSON.parse(localStorage.getItem('mm-form')||'null');if(s){nome.value=s.n||'';tel.value=s.t||'';msg.value=s.m||''}}catch(e){}
+update();
+tel.addEventListener('input',()=>{tel.value=mask(tel.value);save()});
+nome.addEventListener('input',save);msg.addEventListener('input',save);
+send.addEventListener('click',e=>{
+let m='';if(!nome.value.trim())m='Informe seu nome.';
+else if(tel.value.replace(/\D/g,'').length<10)m='Informe um número de contato válido com DDD.';
+else if(!msg.value.trim())m='Escreva sua mensagem.';
+if(m){e.preventDefault();err.textContent=m;return}
+err.textContent='';update()});
+document.getElementById('clear').addEventListener('click',()=>{nome.value=tel.value=msg.value='';err.textContent='';save()});
+document.getElementById('form').addEventListener('submit',e=>e.preventDefault());
+addEventListener('hashchange',route);route();
+const sp=document.getElementById('splash');const hide=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),600)};if(document.readyState==='complete')setTimeout(hide,700);else addEventListener('load',()=>setTimeout(hide,500));setTimeout(hide,3000);
+
+// Novidades (anúncios do gestor)
+const nl=document.getElementById('nlist'),adm=document.getElementById('adm'),file=document.getElementById('file'),prev=document.getElementById('prev'),dropTxt=document.getElementById('dropTxt'),adErr=document.getElementById('adErr'),pub=document.getElementById('pub');
+let db=null,assets=null,col=null,ads=[],loaded=false,blob=null;
+const fmt=t=>{try{return new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'})}catch(e){return''}};
+function emptyBox(t){return`<div class="card empty"><div class="ico">${svg('book')}</div><b>${t}</b><p class="small">Volte em breve para conferir anúncios e promoções.</p></div>`}
+function renderAds(){
+if(!loaded)return;
+if(!ads.length){nl.innerHTML=emptyBox('Nenhuma novidade no momento');return}
+nl.innerHTML='';
+for(const a of ads){const el=document.createElement('article');el.className='card ad';
+const u=String(a.url||'');if(u.startsWith('/_blob/')||u.startsWith('https://')||u.startsWith('data:image/')){const im=document.createElement('img');im.src=u;im.alt=a.titulo||'Anúncio';im.loading='lazy';el.append(im)}
+const inn=document.createElement('div');inn.className='in';
+if(a.titulo){const h=document.createElement('h3');h.textContent=a.titulo;inn.append(h)}
+if(a.texto){const p=document.createElement('p');p.style.margin='0 0 6px';p.style.whiteSpace='pre-line';p.style.color='var(--mut)';p.textContent=a.texto;inn.append(p)}
+if(a.ts&&(a.titulo||a.texto)){const d=document.createElement('span');d.className='dt';d.textContent=fmt(a.ts);inn.append(d)}
+el.append(inn);
+const sm=document.createElement('a');sm.className='btn wa sm';sm.target='_blank';sm.rel='noopener';
+sm.href=`https://wa.me/${WA}?text=${encodeURIComponent(a.titulo?`Olá! Vi o anúncio "${a.titulo}" no app e gostaria de saber mais.`:'Olá! Vi um anúncio no app e gostaria de saber mais.')}`;
+sm.innerHTML=document.querySelector('#send svg').outerHTML;sm.append('Saiba mais');el.append(sm);
+if(assets){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='Apagar anúncio';
+b.onclick=async()=>{if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Toque de novo para confirmar';setTimeout(()=>{if(!b.disabled){b.classList.remove('sure');b.textContent='Apagar anúncio'}},4000);return}
+b.disabled=true;b.textContent='Apagando…';
+try{await col.doc(a.id).delete();if(a.img){try{await assets.delete(a.img)}catch(e){}}}catch(e){b.disabled=false;b.classList.remove('sure');b.textContent='Não foi possível apagar — tente de novo'}};
+el.append(b)}
+nl.append(el)}}
+function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();
+im.onload=()=>{const k=Math.min(1,1080/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('img')),'image/jpeg',.8)};
+im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};im.src=u})}
+file.addEventListener('change',async()=>{adErr.textContent='';const f=file.files[0];if(!f)return;
+try{blob=await shrink(f);prev.src=URL.createObjectURL(blob);prev.hidden=false;dropTxt.hidden=true}catch(e){blob=null;adErr.textContent='Não consegui abrir essa imagem. Tente outra (JPG ou PNG).'}});
+adm.addEventListener('submit',async e=>{e.preventDefault();adErr.textContent='';
+if(!blob){adErr.textContent='Escolha uma imagem para o anúncio.';return}
+pub.disabled=true;pub.textContent='Publicando…';
+try{const up=await assets.upload(blob);
+await col.doc('a'+Date.now()).set({img:up.id,url:up.url||('/_blob/'+up.id),titulo:document.getElementById('adT').value.trim(),texto:document.getElementById('adD').value.trim(),ts:Date.now()});
+blob=null;file.value='';prev.hidden=true;dropTxt.hidden=false;document.getElementById('adT').value='';document.getElementById('adD').value=''}
+catch(err){adErr.textContent=err&&err.message==='grande'?'Imagem muito grande. Tente uma imagem menor.':'Não foi possível publicar. Verifique a conexão e tente de novo.'}
+pub.disabled=false;pub.textContent='Publicar anúncio'});
+const fail=()=>{loaded=true;if(!ads.length)nl.innerHTML=emptyBox('Novidades indisponíveis agora')};
+const tmo=setTimeout(()=>{if(!loaded)fail()},12000);
+const load=src=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.append(sc)});
+const lib=async n=>{try{await load('libs/'+n)}catch(e){await load('https://www.gstatic.com/firebasejs/10.14.1/'+n)}};
+const toData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+const SHIM={upload:async b=>{const url=await toData(b);if(url.length>950000)throw new Error('grande');return{id:null,url}},delete:async()=>{}};
+let auth=null,fbOk=false;
+const gbox=document.getElementById('gbox');
+function renderGestor(){
+const u=auth&&auth.currentUser;
+if(!fbOk){gbox.innerHTML='<h3>Banco de dados não configurado</h3><p class="small">Preencha o arquivo firebase-config.js com os dados do seu projeto Firebase.</p>';return}
+if(u){gbox.innerHTML=`<h3>Você está conectado</h3><p class="small" id="gmail"></p><a class="btn" href="#novidades">Publicar anúncios</a><a class="btn gh" href="#produtos">Trocar imagens dos serviços</a><button class="btn gh" type="button" id="gout">Sair</button>`;
+document.getElementById('gmail').textContent=u.email||'';document.getElementById('gout').onclick=()=>auth.signOut();return}
+gbox.innerHTML=`<label for="gm">E-mail<input id="gm" type="email" autocomplete="username" inputmode="email"></label><label for="gp">Senha<input id="gp" type="password" autocomplete="current-password"></label><p class="err" id="gerr" aria-live="polite"></p><button class="btn" type="button" id="gin">Entrar</button>`;
+const go=async()=>{const e=document.getElementById('gm').value.trim(),p=document.getElementById('gp').value,er=document.getElementById('gerr'),bt=document.getElementById('gin');
+if(!e||!p){er.textContent='Informe e-mail e senha.';return}bt.disabled=true;bt.textContent='Entrando…';er.textContent='';
+try{await auth.signInWithEmailAndPassword(e,p);location.hash='novidades'}catch(x){er.textContent='E-mail ou senha incorretos.';bt.disabled=false;bt.textContent='Entrar'}};
+document.getElementById('gin').onclick=go;document.getElementById('gp').addEventListener('keydown',ev=>{if(ev.key==='Enter')go()})}
+function setAdmin(on){assets=on?SHIM:null;canEdit=on;adm.hidden=!on;document.querySelectorAll('.cov .tools').forEach(t=>t.hidden=!on);renderAds();renderGestor()}
+(async()=>{try{
+const C=window.FB_CONFIG;
+if(!C||!C.apiKey||/COLE/.test(C.apiKey)){clearTimeout(tmo);fail();renderGestor();return}
+await lib('firebase-app-compat.js');await lib('firebase-auth-compat.js');await lib('firebase-firestore-compat.js');
+firebase.initializeApp(C);db=firebase.firestore();auth=firebase.auth();fbOk=true;renderGestor();
+col=db.collection('anuncios');capCol=db.collection('capas');
+capCol.onSnapshot(q=>{for(const k of Object.keys(CAP))delete CAP[k];q.docs.forEach(d=>{CAP[d.id]=d.data()});P.forEach(p=>paintCov(p.k))},()=>{});
+col.orderBy('ts','desc').onSnapshot(q=>{clearTimeout(tmo);loaded=true;ads=q.docs.map(d=>Object.assign({id:d.id},d.data()));renderAds()},()=>{clearTimeout(tmo);fail()});
+auth.onAuthStateChanged(u=>setAdmin(!!u));
+}catch(e){clearTimeout(tmo);fail();renderGestor()}})();
+// No APK, links externos (WhatsApp, Instagram) abrem no app correspondente
+if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform()){document.addEventListener('click',e=>{const a=e.target.closest('a[href^="https://"]');if(!a||e.defaultPrevented)return;e.preventDefault();location.href=a.href})}
+}
+</script>
+</body>
+</html>

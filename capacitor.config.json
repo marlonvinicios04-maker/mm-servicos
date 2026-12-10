@@ -1,0 +1,8 @@
+{
+  "appId": "com.marlonmachado.servicos",
+  "appName": "Marlon Machado",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
