@@ -537,7 +537,7 @@ const tmo=setTimeout(()=>{if(!loaded)fail()},12000);
 const load=src=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.append(sc)});
 const lib=async n=>{try{await load('libs/'+n)}catch(e){await load('https://www.gstatic.com/firebasejs/10.14.1/'+n)}};
 const toData=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
-const SHIM={upload:async b=>{const url=await toData(b);if(url.length>950000)throw new Error('grande');return{id:null,url}},delete:async()=>{}};
+const SHIM={upload:async b=>{const url=await toData(b);if(url.length>950000)throw new Error('grande');return{id:'fb',url}},delete:async()=>{}};
 let auth=null,fbOk=false;
 const gbox=document.getElementById('gbox');
 function renderGestor(){
