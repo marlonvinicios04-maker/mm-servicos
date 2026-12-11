@@ -459,7 +459,7 @@ lb.classList.add('busy');m.textContent='';
 try{const bl=await shrink(f);const up=await assets.upload(bl);const old=CAP[k];
 await capCol.doc(k).set({img:up.id,url:up.url||('/_blob/'+up.id),ts:Date.now()});
 if(old&&old.img){try{await assets.delete(old.img)}catch(x){}}}
-catch(x){m.textContent='Não foi possível trocar a imagem. Tente outra (JPG ou PNG).'}
+catch(x){m.textContent='Não foi possível trocar a imagem'+(x&&x.code?' (código: '+x.code+')':'')+'.'}
 lb.classList.remove('busy');inp.value=''});
 
 // Navegação
@@ -530,7 +530,7 @@ pub.disabled=true;pub.textContent='Publicando…';
 try{const up=await assets.upload(blob);
 await col.doc('a'+Date.now()).set({img:up.id,url:up.url||('/_blob/'+up.id),titulo:document.getElementById('adT').value.trim(),texto:document.getElementById('adD').value.trim(),ts:Date.now()});
 blob=null;file.value='';prev.hidden=true;dropTxt.hidden=false;document.getElementById('adT').value='';document.getElementById('adD').value=''}
-catch(err){adErr.textContent=err&&err.message==='grande'?'Imagem muito grande. Tente uma imagem menor.':'Não foi possível publicar. Verifique a conexão e tente de novo.'}
+catch(err){const c=err&&err.code||'';adErr.textContent=err&&err.message==='grande'?'Imagem muito grande. Tente uma imagem menor.':c==='permission-denied'?'Sem permissão para publicar (código: permission-denied). Confira se as regras do Firestore foram publicadas com o seu e-mail.':'Não foi possível publicar'+(c?' (código: '+c+')':'')+'. Tente de novo.'}
 pub.disabled=false;pub.textContent='Publicar anúncio'});
 const fail=()=>{loaded=true;if(!ads.length)nl.innerHTML=emptyBox('Novidades indisponíveis agora')};
 const tmo=setTimeout(()=>{if(!loaded)fail()},12000);
