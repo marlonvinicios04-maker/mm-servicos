@@ -10,7 +10,7 @@ O APK Android e o site são gerados automaticamente pelo GitHub.
    Depois, na aba **Usuários** → **Adicionar usuário**: cadastre o seu e-mail e uma senha (esse é o login de gestor).
 3. **Authentication → Configurações → Domínios autorizados** → adicionar `marlonvinicios04-maker.github.io`.
 4. **Firestore Database** → Criar banco de dados → local `southamerica-east1 (São Paulo)` → modo de produção.
-5. **Firestore Database → Regras**: cole o arquivo `firestore.rules`, troque `SEU-EMAIL-AQUI@gmail.com` pelo e-mail do passo 2 e clique em **Publicar**.
+5. **Firestore Database → Regras**: cole o arquivo `firestore.rules` e clique em **Publicar**.
 6. **Configurações do projeto** (engrenagem) → **Seus apps** → ícone **Web (</>)** → registre o app →
    copie os valores de `firebaseConfig` para o arquivo `www/firebase-config.js` deste repositório.
 

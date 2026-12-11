@@ -3,7 +3,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // Troque pelo e-mail que você cadastrar em Authentication (o mesmo do login de gestor).
     function gestor() {
-      return request.auth != null && request.auth.token.email == "SEU-EMAIL-AQUI@gmail.com";
+      return request.auth != null && request.auth.token.email == "marlonvinicios04@gmail.com";
     }
     // Anúncios da aba Novidades: todos veem, só o gestor publica ou apaga.
     match /anuncios/{id} {
